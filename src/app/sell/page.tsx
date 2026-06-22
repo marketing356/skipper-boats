@@ -118,11 +118,40 @@ export default function SellPage() {
   return (
     <>
       <Header />
-      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 24px' }}>
-        {/* Page title */}
-        <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <h1 style={{ fontSize: 34, fontWeight: 900, color: '#0d2b4b', marginBottom: 8 }}>List Your Boat</h1>
-          <p style={{ color: '#64748b', fontSize: 16 }}>Free to list. No payment required. Goes live immediately.</p>
+
+      {/* ── Sell Hero ── */}
+      <section style={{ background: 'linear-gradient(160deg, #0a2240 0%, #0d2b4b 100%)', padding: '56px 24px 52px', textAlign: 'center' }}>
+        <div style={{ maxWidth: 700, margin: '0 auto' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(77,214,200,0.12)', border: '1px solid rgba(77,214,200,0.3)', borderRadius: 20, padding: '5px 16px', marginBottom: 20 }}>
+            <span style={{ color: '#4dd6c8', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>🚢 Free · No Commission · Live in Minutes</span>
+          </div>
+          <h1 style={{ color: '#fff', fontSize: 'clamp(26px, 4vw, 42px)', fontWeight: 900, lineHeight: 1.15, marginBottom: 12, letterSpacing: -1 }}>
+            List Your Boat.<br />
+            <span style={{ color: '#4dd6c8' }}>Reach Thousands of Buyers.</span>
+          </h1>
+          <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: 17, marginBottom: 36, lineHeight: 1.5 }}>
+            Free to list. Verified specs. Serious buyers only.
+          </p>
+          {/* 3-step visual */}
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 0, flexWrap: 'wrap' }}>
+            {[{n:'1',label:'Create listing',icon:'📝'},{n:'2',label:'Add photos',icon:'📸'},{n:'3',label:'Go live',icon:'🚀'}].map((s, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center' }}>
+                <div style={{ textAlign: 'center', padding: '0 18px' }}>
+                  <div style={{ width: 48, height: 48, background: 'rgba(77,214,200,0.15)', border: '2px solid rgba(77,214,200,0.35)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 7px', fontSize: 20 }}>{s.icon}</div>
+                  <div style={{ color: '#4dd6c8', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>Step {s.n}</div>
+                  <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, fontWeight: 500, marginTop: 2 }}>{s.label}</div>
+                </div>
+                {i < 2 && <div style={{ color: 'rgba(77,214,200,0.35)', fontSize: 20 }}>→</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <main style={{ maxWidth: 720, margin: '0 auto', padding: '44px 24px' }}>
+        {/* Step label */}
+        <div style={{ textAlign: 'center', marginBottom: 32 }}>
+          <p style={{ color: '#64748b', fontSize: 15 }}>Complete the form below — your listing goes live immediately.</p>
         </div>
 
         {/* Step indicator */}
